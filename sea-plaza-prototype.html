@@ -1,0 +1,1510 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Sea Plaza — Prototype mobile</title>
+<style>
+  :root {
+    --cream: #FBF7F2;
+    --white: #FFFFFF;
+    --anthracite: #2B2B2E;
+    --anthracite-soft: #4B4B50;
+    --muted: #8A8A92;
+    --line: #ECE7E0;
+    --magenta: #CC3366;
+    --magenta-dark: #A82550;
+    --magenta-soft: #FBE6EE;
+    --gold: #FCC205;
+    --gold-dark: #E3AE00;
+    --green: #82C295;
+    --green-deep: #798B4E;
+    --shadow: 0 8px 30px rgba(40, 25, 30, 0.12);
+    --radius: 18px;
+  }
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background:
+      radial-gradient(1200px 600px at 0% 0%, #f3e3e9 0%, transparent 50%),
+      radial-gradient(900px 500px at 100% 100%, #fdf3d0 0%, transparent 50%),
+      #f6f2ec;
+    color: var(--anthracite);
+    min-height: 100vh;
+    padding: 30px 16px 60px;
+  }
+
+  .page-header {
+    text-align: center;
+    margin-bottom: 24px;
+  }
+  .page-header h1 {
+    margin: 0;
+    font-size: 22px;
+    color: var(--anthracite);
+    letter-spacing: -0.3px;
+  }
+  .page-header p {
+    margin: 6px 0 0;
+    color: var(--muted);
+    font-size: 13px;
+  }
+
+  .device-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    gap: 28px;
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+
+  .phone {
+    background: var(--white);
+    border-radius: 38px;
+    box-shadow: var(--shadow);
+    padding: 12px;
+    border: 1px solid #e8e2d8;
+    position: relative;
+    width: 100%;
+    max-width: 380px;
+    margin: 0 auto;
+  }
+  .phone-screen {
+    background: var(--cream);
+    border-radius: 28px;
+    height: 720px;
+    overflow: hidden;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+  }
+  .notch {
+    position: absolute;
+    top: 14px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 110px;
+    height: 22px;
+    background: #1c1c1f;
+    border-radius: 16px;
+    z-index: 30;
+  }
+  .status-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 22px 6px;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--anthracite);
+  }
+  .status-bar .icons { display: flex; gap: 4px; align-items: center; }
+
+  .screen-label {
+    text-align: center;
+    margin-top: 12px;
+    color: var(--anthracite-soft);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+  }
+  .screen-label small {
+    display: block;
+    color: var(--muted);
+    font-weight: 400;
+    margin-top: 2px;
+    font-size: 11px;
+  }
+
+  .content {
+    flex: 1;
+    overflow-y: auto;
+    padding: 0 18px 18px;
+  }
+  .content::-webkit-scrollbar { display: none; }
+
+  .tab-bar {
+    background: var(--white);
+    border-top: 1px solid var(--line);
+    display: flex;
+    justify-content: space-around;
+    padding: 8px 6px 12px;
+  }
+  .tab {
+    background: none;
+    border: 0;
+    color: var(--muted);
+    font-size: 10px;
+    font-weight: 600;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    cursor: pointer;
+    padding: 4px 6px;
+    flex: 1;
+  }
+  .tab svg { width: 22px; height: 22px; }
+  .tab.active { color: var(--magenta); }
+
+  /* ---------- Splash ---------- */
+  .splash {
+    background: linear-gradient(160deg, var(--magenta) 0%, var(--magenta-dark) 100%);
+    color: white;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 30px;
+    position: relative;
+  }
+  .splash::before, .splash::after {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(252, 194, 5, 0.18);
+  }
+  .splash::before { width: 220px; height: 220px; top: -60px; right: -60px; }
+  .splash::after { width: 140px; height: 140px; bottom: 90px; left: -40px; background: rgba(130, 194, 149, 0.22); }
+  .logo-mark {
+    width: 86px;
+    height: 86px;
+    border-radius: 26px;
+    background: white;
+    color: var(--magenta);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 38px;
+    font-weight: 800;
+    margin-bottom: 22px;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.18);
+    z-index: 2;
+  }
+  .splash h2 {
+    margin: 0 0 8px;
+    font-size: 32px;
+    letter-spacing: -0.5px;
+    z-index: 2;
+  }
+  .splash p {
+    margin: 0;
+    font-size: 14px;
+    opacity: 0.9;
+    z-index: 2;
+    max-width: 240px;
+    line-height: 1.5;
+  }
+  .splash .pulse {
+    margin-top: 40px;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    border: 3px solid rgba(255,255,255,0.4);
+    border-top-color: var(--gold);
+    animation: spin 1.2s linear infinite;
+    z-index: 2;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* ---------- Onboarding ---------- */
+  .onboarding-title {
+    font-size: 24px;
+    margin: 14px 0 6px;
+    font-weight: 800;
+    letter-spacing: -0.4px;
+  }
+  .onboarding-sub {
+    color: var(--muted);
+    font-size: 13px;
+    margin-bottom: 22px;
+    line-height: 1.5;
+  }
+  .persona-card {
+    border: 2px solid var(--line);
+    border-radius: 18px;
+    padding: 14px;
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    margin-bottom: 12px;
+    background: var(--white);
+    transition: all .2s ease;
+    cursor: pointer;
+  }
+  .persona-card.selected {
+    border-color: var(--magenta);
+    background: var(--magenta-soft);
+    box-shadow: 0 4px 14px rgba(204, 51, 102, 0.12);
+  }
+  .persona-emoji {
+    width: 48px; height: 48px;
+    border-radius: 14px;
+    background: var(--cream);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 24px;
+    flex-shrink: 0;
+  }
+  .persona-card.selected .persona-emoji { background: white; }
+  .persona-info h4 { margin: 0 0 2px; font-size: 14px; font-weight: 700; }
+  .persona-info p { margin: 0; font-size: 12px; color: var(--muted); }
+  .persona-check {
+    margin-left: auto;
+    width: 22px; height: 22px;
+    border: 2px solid var(--line);
+    border-radius: 50%;
+    flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .persona-card.selected .persona-check {
+    border-color: var(--magenta); background: var(--magenta);
+  }
+  .persona-card.selected .persona-check::after {
+    content: "✓"; color: white; font-size: 13px; font-weight: 800;
+  }
+
+  /* ---------- Buttons & generic ---------- */
+  .btn-primary {
+    background: var(--gold);
+    color: var(--anthracite);
+    border: 0;
+    border-radius: 14px;
+    padding: 14px 18px;
+    font-size: 15px;
+    font-weight: 700;
+    width: 100%;
+    cursor: pointer;
+    box-shadow: 0 6px 16px rgba(252, 194, 5, 0.4);
+    transition: transform .15s ease;
+  }
+  .btn-primary:active { transform: scale(0.97); }
+  .btn-ghost {
+    background: transparent;
+    color: var(--anthracite-soft);
+    border: 0;
+    padding: 12px;
+    font-size: 13px;
+    width: 100%;
+    cursor: pointer;
+    font-weight: 600;
+  }
+  .btn-magenta {
+    background: var(--magenta);
+    color: white;
+    border: 0;
+    border-radius: 12px;
+    padding: 12px 16px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  /* ---------- Home ---------- */
+  .home-header {
+    background: linear-gradient(140deg, var(--magenta) 0%, var(--magenta-dark) 100%);
+    padding: 18px 18px 38px;
+    color: white;
+    border-radius: 0 0 26px 26px;
+    margin: 0 -18px;
+    position: relative;
+  }
+  .home-greet {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .home-greet h3 { margin: 0; font-size: 18px; font-weight: 700; }
+  .home-greet small { font-size: 12px; opacity: 0.85; }
+  .avatar {
+    width: 42px; height: 42px; border-radius: 50%;
+    background: var(--gold);
+    color: var(--anthracite);
+    font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px;
+    border: 2px solid rgba(255,255,255,0.5);
+  }
+  .points-card {
+    background: rgba(255,255,255,0.16);
+    backdrop-filter: blur(8px);
+    border-radius: 14px;
+    padding: 12px 14px;
+    margin-top: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border: 1px solid rgba(255,255,255,0.2);
+  }
+  .points-card .left { display: flex; gap: 10px; align-items: center; }
+  .points-card .coin {
+    width: 32px; height: 32px; border-radius: 50%;
+    background: var(--gold);
+    color: var(--anthracite);
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 800; font-size: 14px;
+  }
+  .points-card .num { font-size: 18px; font-weight: 800; }
+  .points-card .label { font-size: 11px; opacity: 0.9; }
+  .points-card .arrow { opacity: 0.8; }
+
+  .section-title {
+    font-size: 14px;
+    font-weight: 700;
+    margin: 20px 0 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .section-title .more { font-size: 11px; color: var(--magenta); font-weight: 600; }
+
+  .notif-card {
+    background: var(--white);
+    border-radius: 16px;
+    padding: 12px 14px;
+    margin-bottom: 10px;
+    display: flex;
+    gap: 10px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+    border-left: 3px solid var(--magenta);
+  }
+  .notif-card.green { border-left-color: var(--green); }
+  .notif-card.gold { border-left-color: var(--gold); }
+  .notif-icon {
+    width: 36px; height: 36px;
+    border-radius: 10px;
+    background: var(--magenta-soft);
+    color: var(--magenta);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+  .notif-card.green .notif-icon { background: #e9f4ed; color: var(--green-deep); }
+  .notif-card.gold .notif-icon { background: #fef4cc; color: #a67c00; }
+  .notif-content h5 { margin: 0 0 2px; font-size: 13px; font-weight: 700; }
+  .notif-content p { margin: 0; font-size: 11.5px; color: var(--muted); line-height: 1.45; }
+  .notif-content .time { font-size: 10px; color: var(--magenta); font-weight: 600; margin-top: 4px; }
+
+  .shortcut-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin-top: 6px;
+  }
+  .shortcut {
+    background: var(--white);
+    border-radius: 14px;
+    padding: 12px 6px;
+    text-align: center;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+  }
+  .shortcut .icon-wrap {
+    width: 36px; height: 36px;
+    border-radius: 10px;
+    margin: 0 auto 6px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+  }
+  .shortcut span { font-size: 10px; font-weight: 600; color: var(--anthracite-soft); display: block; }
+
+  /* ---------- Programme card ---------- */
+  .activity-card {
+    background: var(--white);
+    border-radius: 16px;
+    padding: 0;
+    overflow: hidden;
+    margin-bottom: 12px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+  }
+  .activity-banner {
+    height: 90px;
+    display: flex;
+    align-items: flex-end;
+    padding: 10px;
+    color: white;
+    font-weight: 700;
+    font-size: 16px;
+    position: relative;
+  }
+  .banner-cinema { background: linear-gradient(135deg, var(--magenta), var(--magenta-dark)); }
+  .banner-pool { background: linear-gradient(135deg, #4a9bb5, #2a6d8a); }
+  .banner-rides { background: linear-gradient(135deg, var(--gold-dark), #c47600); }
+  .banner-icon {
+    position: absolute;
+    top: 10px;
+    right: 12px;
+    background: rgba(255,255,255,0.25);
+    width: 32px; height: 32px;
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+  }
+  .activity-body { padding: 12px 14px 14px; }
+  .activity-body .meta { font-size: 11px; color: var(--muted); margin-bottom: 8px; }
+  .activity-body .meta span { color: var(--green-deep); font-weight: 600; }
+  .activity-times {
+    display: flex; gap: 6px; flex-wrap: wrap;
+  }
+  .time-chip {
+    background: var(--cream);
+    border: 1px solid var(--line);
+    padding: 5px 10px;
+    border-radius: 9px;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--anthracite-soft);
+  }
+  .time-chip.busy { background: #fdebeb; color: #c44; border-color: #f5cccc; }
+  .time-chip.free { background: #e9f4ed; color: var(--green-deep); border-color: #cce5d3; }
+
+  /* ---------- Map ---------- */
+  .map-bg {
+    background:
+      linear-gradient(180deg, #f8f1e6 0%, #efe5d2 100%);
+    border-radius: 14px;
+    height: 320px;
+    margin-top: 4px;
+    position: relative;
+    border: 1px solid var(--line);
+    overflow: hidden;
+  }
+  .map-zone {
+    position: absolute;
+    border-radius: 10px;
+    padding: 8px;
+    font-size: 9px;
+    font-weight: 700;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  }
+  .pin {
+    position: absolute;
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    background: var(--magenta);
+    color: white;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px;
+    font-weight: 700;
+    border: 3px solid white;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+    animation: pulse-pin 2s ease-in-out infinite;
+  }
+  @keyframes pulse-pin {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.15); }
+  }
+  .legend {
+    display: flex;
+    gap: 6px;
+    margin-top: 12px;
+    flex-wrap: wrap;
+  }
+  .legend-item {
+    font-size: 10px;
+    padding: 5px 10px;
+    border-radius: 8px;
+    background: var(--white);
+    border: 1px solid var(--line);
+    display: flex; align-items: center; gap: 5px;
+    color: var(--anthracite-soft);
+    font-weight: 600;
+  }
+  .legend-dot { width: 8px; height: 8px; border-radius: 50%; }
+
+  /* ---------- Boutiques ---------- */
+  .flash-banner {
+    background: linear-gradient(120deg, var(--magenta), var(--magenta-dark));
+    color: white;
+    border-radius: 14px;
+    padding: 12px 14px;
+    margin-top: 6px;
+    margin-bottom: 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .flash-banner .lab { font-size: 11px; opacity: 0.9; }
+  .flash-banner .big { font-weight: 800; font-size: 16px; margin-top: 2px; }
+  .flash-banner .timer {
+    background: rgba(255,255,255,0.2);
+    padding: 6px 10px;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 13px;
+  }
+  .shop-card {
+    background: var(--white);
+    border-radius: 14px;
+    padding: 12px;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+  }
+  .shop-logo {
+    width: 50px; height: 50px;
+    border-radius: 12px;
+    background: var(--cream);
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 800;
+    color: var(--magenta);
+    flex-shrink: 0;
+    border: 1px solid var(--line);
+  }
+  .shop-info h5 { margin: 0 0 3px; font-size: 13px; font-weight: 700; }
+  .shop-info p { margin: 0; font-size: 11px; color: var(--muted); }
+  .shop-badge {
+    background: var(--gold);
+    color: var(--anthracite);
+    border-radius: 8px;
+    padding: 3px 7px;
+    font-size: 10px;
+    font-weight: 800;
+    margin-left: auto;
+  }
+
+  /* ---------- Sea Points ---------- */
+  .sp-hero {
+    background: linear-gradient(140deg, var(--gold) 0%, var(--gold-dark) 100%);
+    border-radius: 18px;
+    padding: 18px;
+    color: var(--anthracite);
+    margin-top: 6px;
+    position: relative;
+    overflow: hidden;
+  }
+  .sp-hero::before {
+    content: "";
+    position: absolute;
+    width: 140px; height: 140px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.25);
+    top: -50px; right: -40px;
+  }
+  .sp-hero h3 { margin: 0; font-size: 14px; opacity: 0.85; position: relative; }
+  .sp-hero .points {
+    font-size: 38px;
+    font-weight: 900;
+    margin: 4px 0 2px;
+    letter-spacing: -1px;
+    position: relative;
+  }
+  .sp-hero .next {
+    font-size: 11px; opacity: 0.9; position: relative;
+  }
+  .sp-progress {
+    height: 6px;
+    background: rgba(0,0,0,0.12);
+    border-radius: 10px;
+    overflow: hidden;
+    margin-top: 10px;
+    position: relative;
+  }
+  .sp-progress > span {
+    display: block;
+    height: 100%;
+    width: 62%;
+    background: var(--anthracite);
+    border-radius: 10px;
+  }
+  .reward-card {
+    background: var(--white);
+    border-radius: 14px;
+    padding: 12px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 10px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+  }
+  .reward-icon {
+    width: 44px; height: 44px;
+    border-radius: 12px;
+    background: var(--magenta-soft);
+    color: var(--magenta);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px;
+  }
+  .reward-info h5 { margin: 0; font-size: 13px; font-weight: 700; }
+  .reward-info p { margin: 2px 0 0; font-size: 11px; color: var(--muted); }
+  .reward-cost {
+    margin-left: auto;
+    background: var(--gold);
+    color: var(--anthracite);
+    padding: 6px 10px;
+    border-radius: 10px;
+    font-weight: 800;
+    font-size: 12px;
+  }
+  .ar-banner {
+    background: linear-gradient(120deg, var(--green) 0%, var(--green-deep) 100%);
+    color: white;
+    border-radius: 16px;
+    padding: 14px;
+    margin: 14px 0;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .ar-banner .big-coin {
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    background: var(--gold);
+    color: var(--anthracite);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px;
+    font-weight: 800;
+    flex-shrink: 0;
+  }
+  .ar-banner h5 { margin: 0; font-size: 13px; font-weight: 700; }
+  .ar-banner p { margin: 2px 0 0; font-size: 11px; opacity: 0.95; }
+
+  /* ---------- Chatbot ---------- */
+  .chat-header {
+    background: var(--white);
+    padding: 10px 14px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 6px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+  }
+  .chat-avatar {
+    width: 38px; height: 38px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--magenta), var(--magenta-dark));
+    color: white;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 800;
+  }
+  .chat-header h5 { margin: 0; font-size: 13px; }
+  .chat-header p { margin: 2px 0 0; font-size: 10px; color: var(--green-deep); font-weight: 600; }
+  .chat-header p::before {
+    content: "●";
+    color: var(--green);
+    margin-right: 4px;
+  }
+  .msg {
+    max-width: 80%;
+    padding: 9px 12px;
+    border-radius: 14px;
+    font-size: 12.5px;
+    line-height: 1.45;
+    margin-bottom: 8px;
+    word-wrap: break-word;
+  }
+  .msg.in {
+    background: var(--white);
+    color: var(--anthracite);
+    border-bottom-left-radius: 4px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+  }
+  .msg.out {
+    background: var(--magenta);
+    color: white;
+    margin-left: auto;
+    border-bottom-right-radius: 4px;
+  }
+  .suggestions {
+    display: flex; gap: 6px; flex-wrap: wrap; margin: 6px 0 10px;
+  }
+  .sugg {
+    background: var(--white);
+    border: 1px solid var(--line);
+    color: var(--magenta);
+    border-radius: 14px;
+    padding: 6px 12px;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .chat-input {
+    margin-top: auto;
+    background: var(--white);
+    border-radius: 22px;
+    padding: 8px 12px 8px 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+  }
+  .chat-input input {
+    flex: 1;
+    border: 0;
+    background: transparent;
+    outline: none;
+    font-size: 13px;
+    color: var(--anthracite);
+  }
+  .send-btn {
+    width: 34px; height: 34px;
+    border-radius: 50%;
+    background: var(--magenta);
+    color: white;
+    border: 0;
+    font-size: 16px;
+    cursor: pointer;
+  }
+
+  /* ---------- Profile / RGPD ---------- */
+  .profile-head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 6px;
+    background: var(--white);
+    border-radius: 16px;
+    padding: 14px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+  }
+  .profile-head .big-avatar {
+    width: 58px; height: 58px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--magenta), var(--magenta-dark));
+    color: white;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 800;
+    font-size: 22px;
+  }
+  .profile-head h4 { margin: 0; font-size: 15px; }
+  .profile-head p { margin: 2px 0 0; font-size: 11px; color: var(--muted); }
+
+  .consent-row {
+    background: var(--white);
+    border-radius: 14px;
+    padding: 12px 14px;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+  }
+  .consent-row .lvl-tag {
+    background: var(--green);
+    color: white;
+    border-radius: 6px;
+    padding: 2px 6px;
+    font-size: 9px;
+    font-weight: 800;
+    margin-right: 6px;
+    text-transform: uppercase;
+  }
+  .consent-row .lvl-tag.mid { background: var(--gold); color: var(--anthracite); }
+  .consent-row .lvl-tag.high { background: var(--magenta); }
+  .consent-row .info { flex: 1; }
+  .consent-row h5 { margin: 0; font-size: 12.5px; font-weight: 700; display: flex; align-items: center; }
+  .consent-row p { margin: 3px 0 0; font-size: 11px; color: var(--muted); line-height: 1.4; }
+  .switch {
+    width: 38px; height: 22px;
+    border-radius: 14px;
+    background: var(--green);
+    position: relative;
+    flex-shrink: 0;
+    cursor: pointer;
+  }
+  .switch::after {
+    content: "";
+    position: absolute;
+    top: 2px; right: 2px;
+    width: 18px; height: 18px;
+    border-radius: 50%;
+    background: white;
+    transition: all .2s ease;
+  }
+  .switch.off { background: #ddd; }
+  .switch.off::after { right: 18px; }
+
+  .rgpd-note {
+    background: var(--magenta-soft);
+    color: var(--magenta-dark);
+    border-radius: 12px;
+    padding: 10px 12px;
+    font-size: 11px;
+    line-height: 1.5;
+    margin-top: 12px;
+    border-left: 3px solid var(--magenta);
+  }
+
+  /* ---------- Generic top bar ---------- */
+  .top-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 0 12px;
+  }
+  .top-bar h3 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: -0.3px;
+  }
+  .top-bar .ico-btn {
+    width: 32px; height: 32px;
+    border-radius: 10px;
+    background: var(--white);
+    border: 1px solid var(--line);
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer;
+    color: var(--anthracite-soft);
+    font-size: 14px;
+  }
+
+  .filter-row {
+    display: flex; gap: 6px; overflow-x: auto;
+    margin-bottom: 10px;
+    padding-bottom: 4px;
+  }
+  .filter-row::-webkit-scrollbar { display: none; }
+  .filter-chip {
+    flex-shrink: 0;
+    padding: 6px 12px;
+    border-radius: 14px;
+    background: var(--white);
+    border: 1px solid var(--line);
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--anthracite-soft);
+    cursor: pointer;
+  }
+  .filter-chip.active {
+    background: var(--magenta);
+    border-color: var(--magenta);
+    color: white;
+  }
+
+  /* ---------- Footer hint ---------- */
+  .hint-bar {
+    text-align: center;
+    margin-top: 50px;
+    color: var(--muted);
+    font-size: 12px;
+  }
+  .hint-bar code {
+    background: var(--white);
+    padding: 4px 8px;
+    border-radius: 6px;
+    border: 1px solid var(--line);
+    font-size: 11px;
+  }
+</style>
+</head>
+<body>
+
+<div class="page-header">
+  <h1>Sea Plaza — Prototype mobile</h1>
+  <p>9 écrans clés couvrant les 3 personas : Fatou (shopping), Mamadou (semaine), Rokhaya (famille)</p>
+</div>
+
+<div class="device-grid">
+
+  <!-- ============= 1. SPLASH ============= -->
+  <div>
+    <div class="phone">
+      <div class="phone-screen">
+        <div class="notch"></div>
+        <div class="splash">
+          <div class="logo-mark">S</div>
+          <h2>Sea Plaza</h2>
+          <p>L'expérience shopping, loisirs et bonnes affaires, dans une seule application</p>
+          <div class="pulse"></div>
+        </div>
+      </div>
+    </div>
+    <div class="screen-label">1. Splash<small>Ouverture de l'app</small></div>
+  </div>
+
+  <!-- ============= 2. ONBOARDING ============= -->
+  <div>
+    <div class="phone">
+      <div class="phone-screen">
+        <div class="notch"></div>
+        <div class="status-bar"><span>9:41</span><span class="icons">●●● ▮</span></div>
+        <div class="content">
+          <div class="onboarding-title">Quel(s) profil(s) vous ressemble ?</div>
+          <div class="onboarding-sub">On adaptera vos notifications, offres et programme aux moments où vous venez réellement.</div>
+
+          <div class="persona-card selected">
+            <div class="persona-emoji">🛍️</div>
+            <div class="persona-info">
+              <h4>Shopping & lèche-vitrine</h4>
+              <p>Promotions, nouveautés, week-end</p>
+            </div>
+            <div class="persona-check"></div>
+          </div>
+
+          <div class="persona-card selected">
+            <div class="persona-emoji">🍽️</div>
+            <div class="persona-info">
+              <h4>Pause déjeuner & afterwork</h4>
+              <p>Restaurants, offres flash, en semaine</p>
+            </div>
+            <div class="persona-check"></div>
+          </div>
+
+          <div class="persona-card">
+            <div class="persona-emoji">🎡</div>
+            <div class="persona-info">
+              <h4>Famille & loisirs</h4>
+              <p>Cinéma, piscine, manèges, animations</p>
+            </div>
+            <div class="persona-check"></div>
+          </div>
+
+          <div class="persona-card">
+            <div class="persona-emoji">🎬</div>
+            <div class="persona-info">
+              <h4>Cinéma & culture</h4>
+              <p>Séances, événements, festivals</p>
+            </div>
+            <div class="persona-check"></div>
+          </div>
+
+          <button class="btn-primary" style="margin-top:14px;">Continuer →</button>
+          <button class="btn-ghost">Passer cette étape</button>
+        </div>
+      </div>
+    </div>
+    <div class="screen-label">2. Onboarding<small>Choix des intérêts</small></div>
+  </div>
+
+  <!-- ============= 3. ACCUEIL ============= -->
+  <div>
+    <div class="phone">
+      <div class="phone-screen">
+        <div class="notch"></div>
+        <div class="status-bar"><span>9:41</span><span class="icons">●●● ▮</span></div>
+        <div class="content" style="padding:0 18px 18px;">
+          <div class="home-header">
+            <div class="home-greet">
+              <div>
+                <small>Bonjour 👋</small>
+                <h3>Fatou</h3>
+              </div>
+              <div class="avatar">F</div>
+            </div>
+            <div class="points-card">
+              <div class="left">
+                <div class="coin">★</div>
+                <div>
+                  <div class="num">1 240</div>
+                  <div class="label">Sea Points</div>
+                </div>
+              </div>
+              <div class="arrow">›</div>
+            </div>
+          </div>
+
+          <div class="section-title">À ne pas manquer</div>
+
+          <div class="notif-card">
+            <div class="notif-icon">🛍️</div>
+            <div class="notif-content">
+              <h5>Promo week-end -30% chez Adidas</h5>
+              <p>Et dans 4 autres boutiques. Valable jusqu'à dimanche soir.</p>
+              <div class="time">Il y a 2h</div>
+            </div>
+          </div>
+
+          <div class="notif-card gold">
+            <div class="notif-icon">⚡</div>
+            <div class="notif-content">
+              <h5>Offre flash : café offert</h5>
+              <p>Présentez ce coupon chez Café Croissant. Valable 30 minutes.</p>
+              <div class="time" style="color:#a67c00;">Maintenant</div>
+            </div>
+          </div>
+
+          <div class="notif-card green">
+            <div class="notif-icon">🎬</div>
+            <div class="notif-content">
+              <h5>Programme du week-end</h5>
+              <p>Cinéma samedi 15h et 18h, piscine ouverte dimanche 10h-18h.</p>
+              <div class="time" style="color:var(--green-deep);">Hier soir</div>
+            </div>
+          </div>
+
+          <div class="section-title">Accès rapide</div>
+          <div class="shortcut-grid">
+            <div class="shortcut">
+              <div class="icon-wrap" style="background:var(--magenta-soft);color:var(--magenta);">🛍️</div>
+              <span>Boutiques</span>
+            </div>
+            <div class="shortcut">
+              <div class="icon-wrap" style="background:#fef4cc;color:#a67c00;">🎡</div>
+              <span>Loisirs</span>
+            </div>
+            <div class="shortcut">
+              <div class="icon-wrap" style="background:#e9f4ed;color:var(--green-deep);">🍽️</div>
+              <span>Restos</span>
+            </div>
+            <div class="shortcut">
+              <div class="icon-wrap" style="background:#e6eef5;color:#2a6d8a;">🗺️</div>
+              <span>Plan</span>
+            </div>
+          </div>
+        </div>
+        <div class="tab-bar">
+          <button class="tab active"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3l9 8h-3v9h-4v-6H10v6H6v-9H3l9-8z"/></svg>Accueil</button>
+          <button class="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Programme</button>
+          <button class="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>Plan</button>
+          <button class="tab"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 7h7l-5.5 4.5L18 21l-6-4-6 4 1.5-7.5L2 9h7z"/></svg>Points</button>
+          <button class="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a8 8 0 0116 0v1"/></svg>Profil</button>
+        </div>
+      </div>
+    </div>
+    <div class="screen-label">3. Accueil<small>Notifications personnalisées (Fatou)</small></div>
+  </div>
+
+  <!-- ============= 4. PROGRAMME ============= -->
+  <div>
+    <div class="phone">
+      <div class="phone-screen">
+        <div class="notch"></div>
+        <div class="status-bar"><span>9:41</span><span class="icons">●●● ▮</span></div>
+        <div class="content">
+          <div class="top-bar">
+            <h3>Programme</h3>
+            <button class="ico-btn">📅</button>
+          </div>
+
+          <div class="filter-row">
+            <div class="filter-chip active">Ce week-end</div>
+            <div class="filter-chip">Lundi</div>
+            <div class="filter-chip">Mardi</div>
+            <div class="filter-chip">Mercredi</div>
+            <div class="filter-chip">Jeudi</div>
+            <div class="filter-chip">Vendredi</div>
+          </div>
+
+          <div class="activity-card">
+            <div class="activity-banner banner-cinema">
+              <span>Cinéma Sea Plaza</span>
+              <div class="banner-icon">🎬</div>
+            </div>
+            <div class="activity-body">
+              <div class="meta">3 séances · <span>Places disponibles</span></div>
+              <div class="activity-times">
+                <span class="time-chip free">Sam 15h</span>
+                <span class="time-chip free">Sam 18h</span>
+                <span class="time-chip busy">Dim 16h (presque complet)</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="activity-card">
+            <div class="activity-banner banner-pool">
+              <span>Piscine</span>
+              <div class="banner-icon">🏊</div>
+            </div>
+            <div class="activity-body">
+              <div class="meta">Ouvert dimanche · <span>Temps d'attente : 5 min</span></div>
+              <div class="activity-times">
+                <span class="time-chip free">10h - 12h</span>
+                <span class="time-chip">12h - 14h</span>
+                <span class="time-chip busy">14h - 16h (forte affluence)</span>
+                <span class="time-chip free">16h - 18h</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="activity-card">
+            <div class="activity-banner banner-rides">
+              <span>Manèges & animations</span>
+              <div class="banner-icon">🎡</div>
+            </div>
+            <div class="activity-body">
+              <div class="meta">Tous les jours · <span>Spectacle à 17h dimanche</span></div>
+              <div class="activity-times">
+                <span class="time-chip free">10h - 19h</span>
+                <span class="time-chip">Spectacle 17h</span>
+              </div>
+            </div>
+          </div>
+
+          <button class="btn-primary" style="margin-top:6px;">Réserver une activité</button>
+        </div>
+        <div class="tab-bar">
+          <button class="tab"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3l9 8h-3v9h-4v-6H10v6H6v-9H3l9-8z"/></svg>Accueil</button>
+          <button class="tab active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Programme</button>
+          <button class="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>Plan</button>
+          <button class="tab"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 7h7l-5.5 4.5L18 21l-6-4-6 4 1.5-7.5L2 9h7z"/></svg>Points</button>
+          <button class="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a8 8 0 0116 0v1"/></svg>Profil</button>
+        </div>
+      </div>
+    </div>
+    <div class="screen-label">4. Programme divertissement<small>Cinéma · Piscine · Manèges (Rokhaya)</small></div>
+  </div>
+
+  <!-- ============= 5. PLAN / CARTE ============= -->
+  <div>
+    <div class="phone">
+      <div class="phone-screen">
+        <div class="notch"></div>
+        <div class="status-bar"><span>9:41</span><span class="icons">●●● ▮</span></div>
+        <div class="content">
+          <div class="top-bar">
+            <h3>Plan du centre</h3>
+            <button class="ico-btn">🔍</button>
+          </div>
+
+          <div class="filter-row">
+            <div class="filter-chip active">Tout</div>
+            <div class="filter-chip">Mode</div>
+            <div class="filter-chip">Restos</div>
+            <div class="filter-chip">Loisirs</div>
+            <div class="filter-chip">Services</div>
+          </div>
+
+          <div class="map-bg">
+            <!-- Zones -->
+            <div class="map-zone" style="top:10%;left:6%;width:38%;height:24%;background:var(--magenta);">Galerie mode<br>Niveau 1</div>
+            <div class="map-zone" style="top:10%;right:6%;width:38%;height:24%;background:var(--green);">Restaurants<br>Niveau 1</div>
+            <div class="map-zone" style="top:42%;left:6%;width:38%;height:24%;background:#4a9bb5;">Piscine</div>
+            <div class="map-zone" style="top:42%;right:6%;width:38%;height:24%;background:var(--gold-dark);color:var(--anthracite);">Cinéma</div>
+            <div class="map-zone" style="bottom:6%;left:50%;transform:translateX(-50%);width:60%;height:18%;background:var(--green-deep);">Manèges &amp; animations</div>
+
+            <!-- Pins -->
+            <div class="pin" style="top:18%;left:18%;">★</div>
+            <div class="pin" style="top:18%;right:18%;background:var(--gold);color:var(--anthracite);">€</div>
+            <div class="pin" style="top:50%;left:20%;">▣</div>
+          </div>
+
+          <div class="legend">
+            <div class="legend-item"><span class="legend-dot" style="background:var(--magenta);"></span>Promotion active</div>
+            <div class="legend-item"><span class="legend-dot" style="background:var(--gold);"></span>Offre flash</div>
+            <div class="legend-item"><span class="legend-dot" style="background:var(--green);"></span>Sea Coin AR</div>
+          </div>
+
+          <button class="btn-primary" style="margin-top:14px;">📷 Lancer la chasse AR</button>
+        </div>
+        <div class="tab-bar">
+          <button class="tab"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3l9 8h-3v9h-4v-6H10v6H6v-9H3l9-8z"/></svg>Accueil</button>
+          <button class="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Programme</button>
+          <button class="tab active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>Plan</button>
+          <button class="tab"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 7h7l-5.5 4.5L18 21l-6-4-6 4 1.5-7.5L2 9h7z"/></svg>Points</button>
+          <button class="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a8 8 0 0116 0v1"/></svg>Profil</button>
+        </div>
+      </div>
+    </div>
+    <div class="screen-label">5. Plan du centre<small>Beacons, pins & lancement AR</small></div>
+  </div>
+
+  <!-- ============= 6. OFFRE DEJEUNER ============= -->
+  <div>
+    <div class="phone">
+      <div class="phone-screen">
+        <div class="notch"></div>
+        <div class="status-bar"><span>11:32</span><span class="icons">●●● ▮</span></div>
+        <div class="content">
+          <div class="top-bar">
+            <h3>Offre déjeuner</h3>
+            <button class="ico-btn">🔔</button>
+          </div>
+
+          <div class="flash-banner">
+            <div>
+              <div class="lab">Aujourd'hui · mercredi</div>
+              <div class="big">-15% sur le menu complet</div>
+              <div class="lab" style="margin-top:4px;">+20 Sea Points bonus</div>
+            </div>
+            <div class="timer">2h 28</div>
+          </div>
+
+          <div class="filter-row">
+            <div class="filter-chip active">À proximité</div>
+            <div class="filter-chip">Plats du jour</div>
+            <div class="filter-chip">Rapide</div>
+            <div class="filter-chip">Click &amp; collect</div>
+          </div>
+
+          <div class="shop-card">
+            <div class="shop-logo">LR</div>
+            <div class="shop-info">
+              <h5>Le Relais</h5>
+              <p>Sénégalais · 3 min à pied · ⭐ 4.6</p>
+            </div>
+            <div class="shop-badge">-15%</div>
+          </div>
+
+          <div class="shop-card">
+            <div class="shop-logo">SB</div>
+            <div class="shop-info">
+              <h5>Sushi Bar</h5>
+              <p>Asiatique · 5 min · ⭐ 4.4</p>
+            </div>
+            <div class="shop-badge">-15%</div>
+          </div>
+
+          <div class="shop-card">
+            <div class="shop-logo">CC</div>
+            <div class="shop-info">
+              <h5>Café Croissant</h5>
+              <p>Brunch · 2 min · ⭐ 4.7</p>
+            </div>
+            <div class="shop-badge">+50 pts</div>
+          </div>
+
+          <div class="shop-card">
+            <div class="shop-logo">BG</div>
+            <div class="shop-info">
+              <h5>Burger &amp; Go</h5>
+              <p>Click &amp; collect · 4 min · ⭐ 4.3</p>
+            </div>
+            <div class="shop-badge">-15%</div>
+          </div>
+
+          <button class="btn-primary" style="margin-top:6px;">Réserver une table</button>
+        </div>
+        <div class="tab-bar">
+          <button class="tab"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3l9 8h-3v9h-4v-6H10v6H6v-9H3l9-8z"/></svg>Accueil</button>
+          <button class="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Programme</button>
+          <button class="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>Plan</button>
+          <button class="tab"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 7h7l-5.5 4.5L18 21l-6-4-6 4 1.5-7.5L2 9h7z"/></svg>Points</button>
+          <button class="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a8 8 0 0116 0v1"/></svg>Profil</button>
+        </div>
+      </div>
+    </div>
+    <div class="screen-label">6. Offre déjeuner<small>Trafic semaine (Mamadou)</small></div>
+  </div>
+
+  <!-- ============= 7. SEA POINTS ============= -->
+  <div>
+    <div class="phone">
+      <div class="phone-screen">
+        <div class="notch"></div>
+        <div class="status-bar"><span>9:41</span><span class="icons">●●● ▮</span></div>
+        <div class="content">
+          <div class="top-bar">
+            <h3>Sea Points</h3>
+            <button class="ico-btn">📜</button>
+          </div>
+
+          <div class="sp-hero">
+            <h3>Votre solde</h3>
+            <div class="points">1 240</div>
+            <div class="next">Plus que 260 points pour le prochain palier 🎁</div>
+            <div class="sp-progress"><span></span></div>
+          </div>
+
+          <div class="ar-banner">
+            <div class="big-coin">¢</div>
+            <div>
+              <h5>Chasse aux Sea Coins en cours</h5>
+              <p>3 coins trouvés sur 8. Pointez votre caméra dans la galerie.</p>
+            </div>
+          </div>
+
+          <div class="section-title">Récompenses à débloquer</div>
+
+          <div class="reward-card">
+            <div class="reward-icon">☕</div>
+            <div class="reward-info">
+              <h5>Café offert</h5>
+              <p>Valable dans 3 restaurants</p>
+            </div>
+            <div class="reward-cost">500 pts</div>
+          </div>
+
+          <div class="reward-card">
+            <div class="reward-icon" style="background:#fef4cc;color:#a67c00;">🎬</div>
+            <div class="reward-info">
+              <h5>Place de cinéma -50%</h5>
+              <p>Du lundi au jeudi</p>
+            </div>
+            <div class="reward-cost">1 200 pts</div>
+          </div>
+
+          <div class="reward-card">
+            <div class="reward-icon" style="background:#e9f4ed;color:var(--green-deep);">🏊</div>
+            <div class="reward-info">
+              <h5>Entrée piscine famille</h5>
+              <p>2 adultes + 2 enfants</p>
+            </div>
+            <div class="reward-cost">2 000 pts</div>
+          </div>
+
+          <div class="reward-card">
+            <div class="reward-icon">🛍️</div>
+            <div class="reward-info">
+              <h5>-15% en boutique partenaire</h5>
+              <p>Adidas, Mango, Celio…</p>
+            </div>
+            <div class="reward-cost">800 pts</div>
+          </div>
+        </div>
+        <div class="tab-bar">
+          <button class="tab"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3l9 8h-3v9h-4v-6H10v6H6v-9H3l9-8z"/></svg>Accueil</button>
+          <button class="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Programme</button>
+          <button class="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>Plan</button>
+          <button class="tab active"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 7h7l-5.5 4.5L18 21l-6-4-6 4 1.5-7.5L2 9h7z"/></svg>Points</button>
+          <button class="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a8 8 0 0116 0v1"/></svg>Profil</button>
+        </div>
+      </div>
+    </div>
+    <div class="screen-label">7. Sea Points<small>Fidélité &amp; chasse aux Sea Coins AR</small></div>
+  </div>
+
+  <!-- ============= 8. CHATBOT ============= -->
+  <div>
+    <div class="phone">
+      <div class="phone-screen">
+        <div class="notch"></div>
+        <div class="status-bar"><span>9:41</span><span class="icons">●●● ▮</span></div>
+        <div class="content" style="display:flex; flex-direction:column;">
+          <div class="top-bar">
+            <h3>Assistant Sea Plaza</h3>
+            <button class="ico-btn">×</button>
+          </div>
+
+          <div class="chat-header">
+            <div class="chat-avatar">S</div>
+            <div>
+              <h5>Sea Bot</h5>
+              <p>Disponible 24h/24</p>
+            </div>
+          </div>
+
+          <div style="margin-top:14px; display:flex; flex-direction:column;">
+            <div class="msg in">Bonjour Rokhaya 👋 Comment puis-je vous aider aujourd'hui ?</div>
+
+            <div class="msg out">À quelle heure ouvre la piscine dimanche ?</div>
+
+            <div class="msg in">
+              La piscine est ouverte ce dimanche de <b>10h à 18h</b>.<br>
+              Affluence prévue : 🟢 calme jusqu'à 14h, 🔴 forte de 14h à 16h.
+              Voulez-vous que je vous envoie un rappel ?
+            </div>
+
+            <div class="msg out">Oui samedi soir s'il te plaît</div>
+
+            <div class="msg in">C'est noté ✅ Je vous enverrai un rappel samedi à 19h avec le programme complet.</div>
+
+            <div class="suggestions">
+              <button class="sugg">Séances cinéma</button>
+              <button class="sugg">Temps d'attente manèges</button>
+              <button class="sugg">Restos ouverts</button>
+              <button class="sugg">Mes Sea Points</button>
+            </div>
+          </div>
+
+          <div class="chat-input">
+            <input type="text" placeholder="Posez votre question…" />
+            <button class="send-btn">➤</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="screen-label">8. Chatbot IA<small>Questions horaires, programme, points</small></div>
+  </div>
+
+  <!-- ============= 9. PROFIL / RGPD ============= -->
+  <div>
+    <div class="phone">
+      <div class="phone-screen">
+        <div class="notch"></div>
+        <div class="status-bar"><span>9:41</span><span class="icons">●●● ▮</span></div>
+        <div class="content">
+          <div class="top-bar">
+            <h3>Mes données</h3>
+            <button class="ico-btn">⚙️</button>
+          </div>
+
+          <div class="profile-head">
+            <div class="big-avatar">R</div>
+            <div>
+              <h4>Rokhaya Diop</h4>
+              <p>Membre depuis 4 mois · 1 240 pts</p>
+            </div>
+          </div>
+
+          <div class="section-title">Mes consentements</div>
+
+          <div class="consent-row">
+            <div class="info">
+              <h5><span class="lvl-tag">Base</span>Compte &amp; identification</h5>
+              <p>Email, nom, préférences d'intérêt. Indispensable pour utiliser l'application.</p>
+            </div>
+            <div class="switch"></div>
+          </div>
+
+          <div class="consent-row">
+            <div class="info">
+              <h5><span class="lvl-tag mid">Étendu</span>Localisation dans le centre</h5>
+              <p>Permet les offres flash quand vous passez devant une boutique. Localisation approximative uniquement.</p>
+            </div>
+            <div class="switch"></div>
+          </div>
+
+          <div class="consent-row">
+            <div class="info">
+              <h5><span class="lvl-tag mid">Étendu</span>Historique de visites</h5>
+              <p>Sert à personnaliser le programme et les recommandations.</p>
+            </div>
+            <div class="switch"></div>
+          </div>
+
+          <div class="consent-row">
+            <div class="info">
+              <h5><span class="lvl-tag high">Avancé</span>Recommandations IA</h5>
+              <p>Notifications adaptées heure par heure selon vos habitudes.</p>
+            </div>
+            <div class="switch off"></div>
+          </div>
+
+          <div class="rgpd-note">
+            🔒 Conforme RGPD. Vous pouvez à tout moment exporter ou supprimer toutes vos données en moins de 72h.
+          </div>
+
+          <button class="btn-primary" style="margin-top:14px;">Télécharger mes données</button>
+          <button class="btn-ghost">Supprimer mon compte</button>
+        </div>
+        <div class="tab-bar">
+          <button class="tab"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3l9 8h-3v9h-4v-6H10v6H6v-9H3l9-8z"/></svg>Accueil</button>
+          <button class="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Programme</button>
+          <button class="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>Plan</button>
+          <button class="tab"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 7h7l-5.5 4.5L18 21l-6-4-6 4 1.5-7.5L2 9h7z"/></svg>Points</button>
+          <button class="tab active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a8 8 0 0116 0v1"/></svg>Profil</button>
+        </div>
+      </div>
+    </div>
+    <div class="screen-label">9. Profil &amp; RGPD<small>3 niveaux de consentement gradués</small></div>
+  </div>
+
+</div>
+
+<div class="hint-bar">
+  Ouvrez ce fichier dans votre navigateur. Pour zoomer sur un écran : <code>Ctrl/Cmd</code> + <code>+</code>
+</div>
+
+<script>
+  // Interaction simple : sélection persona
+  document.querySelectorAll('.persona-card').forEach(card => {
+    card.addEventListener('click', () => card.classList.toggle('selected'));
+  });
+  // Interaction simple : switches
+  document.querySelectorAll('.switch').forEach(sw => {
+    sw.addEventListener('click', () => sw.classList.toggle('off'));
+  });
+  // Filtres
+  document.querySelectorAll('.filter-row').forEach(row => {
+    row.querySelectorAll('.filter-chip').forEach(chip => {
+      chip.addEventListener('click', () => {
+        row.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
+        chip.classList.add('active');
+      });
+    });
+  });
+</script>
+</body>
+</html>
